@@ -1,0 +1,921 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>🌸 خطة حفظ القرآن الكريم</title>
+
+<!-- PWA Meta Tags -->
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="حفظ القرآن 🌸">
+<meta name="application-name" content="حفظ القرآن 🌸">
+<meta name="theme-color" content="#4a2040">
+<meta name="description" content="خطة حفظ القرآن الكريم كاملة خلال سنتين وأربعة أشهر">
+<meta name="msapplication-TileColor" content="#4a2040">
+
+<!-- PWA Manifest inline -->
+<link rel="manifest" href="data:application/json;charset=utf-8,%7B%22name%22%3A%22%D8%AE%D8%B7%D8%A9%20%D8%AD%D9%81%D8%B8%20%D8%A7%D9%84%D9%82%D8%B1%D8%A2%D9%86%20%F0%9F%8C%B8%22%2C%22short_name%22%3A%22%D8%AD%D9%81%D8%B8%20%D8%A7%D9%84%D9%82%D8%B1%D8%A2%D9%86%22%2C%22start_url%22%3A%22.%22%2C%22display%22%3A%22standalone%22%2C%22background_color%22%3A%22%23fdf8f0%22%2C%22theme_color%22%3A%22%234a2040%22%2C%22orientation%22%3A%22portrait%22%7D">
+
+<!-- Apple Touch Icons (generated via canvas) -->
+<link rel="apple-touch-icon" id="apple-icon" href="">
+
+<link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Tajawal:wght@300;400;500;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --rose: #c8748a;
+    --rose-light: #e8a0b4;
+    --rose-pale: #fce8ef;
+    --gold: #c9a96e;
+    --gold-light: #e8d5a3;
+    --cream: #fdf8f0;
+    --green: #7aab8a;
+    --green-light: #b8d8c2;
+    --purple: #9b7eb8;
+    --purple-light: #d4c0e8;
+    --text-dark: #3d2c35;
+    --text-mid: #6b4e5a;
+    --text-light: #a07890;
+    --shadow: rgba(200,116,138,0.15);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'Tajawal', sans-serif;
+    background: var(--cream);
+    color: var(--text-dark);
+    min-height: 100vh;
+    padding-bottom: env(safe-area-inset-bottom);
+    background-image:
+      radial-gradient(circle at 10% 20%, rgba(200,116,138,0.08) 0%, transparent 50%),
+      radial-gradient(circle at 90% 80%, rgba(155,126,184,0.08) 0%, transparent 50%);
+  }
+
+  /* PWA Install Banner */
+  .install-banner {
+    position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%);
+    background: linear-gradient(135deg, #2d1b2e, #6b3560);
+    color: #fff; border-radius: 20px; padding: 14px 20px;
+    display: flex; align-items: center; gap: 12px;
+    box-shadow: 0 8px 30px rgba(45,27,46,0.45);
+    z-index: 9999; width: calc(100% - 32px); max-width: 420px;
+    border: 1px solid rgba(255,255,255,0.15);
+    animation: slideUp 0.4s ease;
+  }
+  @keyframes slideUp {
+    from { transform: translateX(-50%) translateY(100px); opacity: 0; }
+    to   { transform: translateX(-50%) translateY(0); opacity: 1; }
+  }
+  .install-banner .ib-icon { font-size: 2rem; flex-shrink: 0; }
+  .install-banner .ib-text { flex: 1; }
+  .install-banner .ib-title { font-weight: 700; font-size: 0.9rem; margin-bottom: 2px; }
+  .install-banner .ib-sub { font-size: 0.75rem; opacity: 0.8; line-height: 1.4; }
+  .install-banner .ib-btn {
+    background: linear-gradient(135deg, var(--rose), var(--rose-light));
+    border: none; border-radius: 12px; color: #fff;
+    padding: 8px 14px; font-family: 'Tajawal', sans-serif;
+    font-size: 0.82rem; font-weight: 700; cursor: pointer; white-space: nowrap; flex-shrink: 0;
+  }
+  .install-banner .ib-close {
+    background: none; border: none; color: rgba(255,255,255,0.5);
+    font-size: 1.1rem; cursor: pointer; padding: 4px; flex-shrink: 0;
+  }
+
+  /* iOS Install Steps Modal */
+  .ios-modal {
+    position: fixed; inset: 0; background: rgba(45,27,46,0.7);
+    z-index: 10000; display: flex; align-items: flex-end; justify-content: center;
+    backdrop-filter: blur(4px);
+  }
+  .ios-modal-box {
+    background: #fff; border-radius: 24px 24px 0 0; padding: 28px 24px 40px;
+    width: 100%; max-width: 500px; text-align: center;
+    animation: slideUp 0.35s ease;
+  }
+  .ios-modal-box h3 {
+    font-family: 'Amiri', serif; font-size: 1.4rem; color: var(--text-dark); margin-bottom: 6px;
+  }
+  .ios-modal-box p { font-size: 0.85rem; color: var(--text-mid); margin-bottom: 20px; }
+  .ios-steps { text-align: right; }
+  .ios-step {
+    display: flex; align-items: center; gap: 14px;
+    padding: 12px; border-radius: 14px; margin-bottom: 10px;
+    background: var(--rose-pale); border: 1px solid rgba(200,116,138,0.15);
+  }
+  .ios-step-num {
+    width: 30px; height: 30px; background: linear-gradient(135deg, var(--rose), var(--purple));
+    color: #fff; border-radius: 50%; display: flex; align-items: center; justify-content: center;
+    font-weight: 700; font-size: 0.9rem; flex-shrink: 0;
+  }
+  .ios-step-text { font-size: 0.88rem; color: var(--text-dark); line-height: 1.5; }
+  .ios-step-icon { font-size: 1.4rem; flex-shrink: 0; }
+  .ios-close-btn {
+    margin-top: 18px; padding: 12px 32px;
+    background: linear-gradient(135deg, var(--rose), var(--purple));
+    color: #fff; border: none; border-radius: 50px;
+    font-family: 'Tajawal', sans-serif; font-size: 0.95rem; font-weight: 700; cursor: pointer;
+  }
+
+  /* HERO */
+  .hero {
+    background: linear-gradient(135deg, #2d1b2e 0%, #4a2040 40%, #6b3560 70%, #8b4a7a 100%);
+    padding: 60px 20px 50px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute; inset: 0;
+    background-image: radial-gradient(circle at 20% 30%, rgba(200,116,138,0.25) 0%, transparent 40%),
+      radial-gradient(circle at 80% 70%, rgba(201,169,110,0.2) 0%, transparent 40%);
+  }
+  .hero-stickers { position: absolute; inset: 0; pointer-events: none; }
+  .hero-stickers span {
+    position: absolute;
+    animation: float 4s ease-in-out infinite;
+    opacity: 0.7;
+  }
+  .hero-stickers span:nth-child(1) { top: 10%; left: 8%; animation-delay: 0s; font-size: 2.5rem; }
+  .hero-stickers span:nth-child(2) { top: 15%; right: 10%; animation-delay: 0.8s; font-size: 1.8rem; }
+  .hero-stickers span:nth-child(3) { bottom: 20%; left: 12%; animation-delay: 1.6s; font-size: 2rem; }
+  .hero-stickers span:nth-child(4) { bottom: 15%; right: 8%; animation-delay: 2.4s; font-size: 1.6rem; }
+  .hero-stickers span:nth-child(5) { top: 50%; left: 3%; animation-delay: 1s; font-size: 1.4rem; }
+  .hero-stickers span:nth-child(6) { top: 40%; right: 4%; animation-delay: 2s; font-size: 1.4rem; }
+  @keyframes float {
+    0%, 100% { transform: translateY(0) rotate(0deg); }
+    50% { transform: translateY(-12px) rotate(5deg); }
+  }
+  .hero-content { position: relative; z-index: 1; }
+  .hero-badge {
+    display: inline-block;
+    background: rgba(255,255,255,0.12);
+    border: 1px solid rgba(255,255,255,0.25);
+    color: #f0c8d8;
+    padding: 6px 20px;
+    border-radius: 50px;
+    font-size: 0.85rem;
+    letter-spacing: 2px;
+    margin-bottom: 20px;
+  }
+  .hero h1 {
+    font-family: 'Amiri', serif;
+    font-size: clamp(2rem, 6vw, 3.5rem);
+    color: #fff;
+    line-height: 1.4;
+    text-shadow: 0 2px 20px rgba(0,0,0,0.3);
+    margin-bottom: 10px;
+  }
+  .hero h1 span { color: #e8d5a3; }
+  .hero-subtitle { font-size: 1rem; color: rgba(255,255,255,0.75); margin-bottom: 30px; }
+  .hero-stats { display: flex; justify-content: center; gap: 16px; flex-wrap: wrap; }
+  .stat-pill {
+    background: rgba(255,255,255,0.12);
+    border: 1px solid rgba(255,255,255,0.2);
+    padding: 8px 18px;
+    border-radius: 50px;
+    color: #fff;
+    font-size: 0.88rem;
+    display: flex; align-items: center; gap: 6px;
+  }
+
+  /* CONTAINER */
+  .container { max-width: 900px; margin: 0 auto; padding: 0 16px 60px; }
+
+  .section-card {
+    background: #fff;
+    border-radius: 24px;
+    padding: 28px;
+    margin-top: 24px;
+    box-shadow: 0 4px 30px var(--shadow);
+    border: 1px solid rgba(200,116,138,0.1);
+  }
+  .section-title {
+    font-family: 'Amiri', serif;
+    font-size: 1.5rem;
+    color: var(--text-dark);
+    margin-bottom: 6px;
+    display: flex; align-items: center; gap: 10px;
+  }
+
+  /* PROGRESS */
+  .page-counter-wrap { display: flex; align-items: center; gap: 16px; margin-top: 18px; flex-wrap: wrap; }
+  .counter-display {
+    background: linear-gradient(135deg, var(--rose-pale), #fff);
+    border: 2px solid var(--rose-light);
+    border-radius: 20px;
+    padding: 16px 24px;
+    text-align: center;
+    min-width: 120px;
+  }
+  .counter-number { font-family: 'Amiri', serif; font-size: 2.4rem; color: var(--rose); line-height: 1; }
+  .counter-label { font-size: 0.78rem; color: var(--text-light); margin-top: 4px; }
+  .counter-controls { display: flex; flex-direction: column; gap: 8px; }
+  .btn {
+    padding: 10px 22px; border: none; border-radius: 50px;
+    font-family: 'Tajawal', sans-serif; font-size: 0.9rem;
+    cursor: pointer; transition: all 0.2s; font-weight: 600;
+  }
+  .btn-rose { background: linear-gradient(135deg, var(--rose), var(--purple)); color: #fff; }
+  .btn-rose:hover { transform: translateY(-2px); box-shadow: 0 6px 20px rgba(200,116,138,0.4); }
+  .btn-outline { background: #fff; border: 2px solid var(--rose-light); color: var(--rose); }
+  .btn-outline:hover { background: var(--rose-pale); }
+  .progress-wrap { margin-top: 20px; }
+  .progress-label { display: flex; justify-content: space-between; margin-bottom: 8px; font-size: 0.88rem; color: var(--text-mid); }
+  .progress-bar-outer { height: 18px; background: var(--rose-pale); border-radius: 50px; overflow: hidden; }
+  .progress-bar-inner {
+    height: 100%; border-radius: 50px;
+    background: linear-gradient(90deg, var(--rose), var(--purple));
+    transition: width 0.8s ease; position: relative;
+  }
+  .progress-bar-inner::after {
+    content: ''; position: absolute; top: 2px; left: 4px; right: 4px; height: 40%;
+    background: rgba(255,255,255,0.3); border-radius: 50px;
+  }
+
+  /* TABS */
+  .tabs-wrap { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 18px; }
+  .tab-btn {
+    padding: 8px 16px; border-radius: 50px; border: 2px solid var(--rose-light);
+    background: #fff; color: var(--text-mid); font-family: 'Tajawal', sans-serif;
+    font-size: 0.85rem; cursor: pointer; transition: all 0.2s; font-weight: 500;
+  }
+  .tab-btn.active {
+    background: linear-gradient(135deg, var(--rose), var(--purple));
+    color: #fff; border-color: transparent;
+    box-shadow: 0 4px 14px rgba(200,116,138,0.35);
+  }
+  .tab-btn:hover:not(.active) { background: var(--rose-pale); }
+
+  /* MONTH */
+  .month-display { margin-top: 20px; }
+  .month-header {
+    background: linear-gradient(135deg, var(--rose), var(--purple));
+    border-radius: 18px; padding: 20px 24px; color: #fff;
+    display: flex; justify-content: space-between; align-items: center;
+    flex-wrap: wrap; gap: 12px; margin-bottom: 16px;
+  }
+  .month-title { font-family: 'Amiri', serif; font-size: 1.6rem; }
+  .month-pages { font-size: 0.88rem; opacity: 0.85; margin-top: 4px; }
+  .motivation-badge {
+    background: rgba(255,255,255,0.18); border: 1px solid rgba(255,255,255,0.3);
+    border-radius: 14px; padding: 10px 16px; font-size: 0.88rem;
+    max-width: 280px; text-align: center; line-height: 1.5;
+  }
+
+  /* WEEKS */
+  .week-grid { display: grid; gap: 14px; }
+  .week-card {
+    background: #fff; border: 1px solid rgba(200,116,138,0.15);
+    border-radius: 16px; overflow: hidden; transition: box-shadow 0.2s;
+  }
+  .week-card:hover { box-shadow: 0 6px 24px var(--shadow); }
+  .week-header {
+    background: linear-gradient(90deg, var(--rose-pale), rgba(212,192,232,0.3));
+    padding: 12px 18px;
+    display: flex; justify-content: space-between; align-items: center;
+    border-bottom: 1px solid rgba(200,116,138,0.1);
+  }
+  .week-title { font-weight: 700; font-size: 1rem; color: var(--text-dark); display: flex; align-items: center; gap: 8px; }
+  .week-range { font-size: 0.8rem; color: var(--rose); font-weight: 600; }
+  .days-grid { display: grid; grid-template-columns: repeat(7,1fr); }
+  .day-cell {
+    padding: 12px 6px; border-left: 1px solid rgba(200,116,138,0.08);
+    text-align: center; cursor: pointer; transition: all 0.2s; position: relative;
+  }
+  .day-cell:first-child { border-left: none; }
+  .day-cell:hover { background: var(--rose-pale); }
+  .day-name { font-size: 0.7rem; color: var(--text-light); margin-bottom: 5px; font-weight: 600; }
+  .day-emoji { font-size: 1.1rem; margin-bottom: 4px; }
+  .day-content { font-size: 0.75rem; color: var(--text-mid); line-height: 1.4; }
+  .day-type-review { background: rgba(122,171,138,0.06); }
+  .day-type-review .day-name { color: var(--green); }
+  .day-type-review .day-content { color: #4a8a5e; }
+  .day-cell.done { background: rgba(122,171,138,0.12); }
+  .day-cell.done::before {
+    content: '✓'; position: absolute; top: 4px; right: 4px;
+    width: 16px; height: 16px; background: var(--green); color: #fff;
+    border-radius: 50%; font-size: 0.6rem; line-height: 16px; text-align: center;
+  }
+
+  /* TIPS */
+  .tips-grid { display: grid; grid-template-columns: repeat(auto-fit,minmax(180px,1fr)); gap: 14px; margin-top: 16px; }
+  .tip-card {
+    background: linear-gradient(135deg, #fff, var(--rose-pale));
+    border: 1px solid rgba(200,116,138,0.2);
+    border-radius: 16px; padding: 18px; text-align: center; transition: transform 0.2s;
+  }
+  .tip-card:hover { transform: translateY(-4px); }
+  .tip-icon { font-size: 2rem; margin-bottom: 10px; }
+  .tip-title { font-weight: 700; color: var(--text-dark); margin-bottom: 6px; font-size: 0.92rem; }
+  .tip-text { font-size: 0.8rem; color: var(--text-mid); line-height: 1.5; }
+
+  /* REVIEW */
+  .review-box {
+    background: linear-gradient(135deg, rgba(122,171,138,0.1), rgba(184,216,194,0.12));
+    border: 1.5px solid var(--green-light); border-radius: 16px; padding: 20px; margin-top: 12px;
+  }
+  .review-row { display: flex; align-items: flex-start; gap: 12px; margin-bottom: 12px; }
+  .review-row:last-child { margin-bottom: 0; }
+  .review-icon {
+    width: 36px; height: 36px; background: var(--green); border-radius: 50%;
+    color: #fff; font-size: 1rem; display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+  }
+  .review-text strong { display: block; font-size: 0.92rem; color: var(--text-dark); }
+  .review-text span { font-size: 0.8rem; color: var(--text-mid); }
+
+  /* HABIT */
+  .habit-tracker {
+    display: grid; grid-template-columns: repeat(7,1fr); gap: 6px; margin-top: 16px;
+  }
+  .habit-day {
+    aspect-ratio: 1; border-radius: 8px; background: var(--rose-pale);
+    border: 2px solid transparent; cursor: pointer; transition: all 0.2s;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 0.72rem; color: var(--text-light); font-weight: 600;
+  }
+  .habit-day.filled {
+    background: linear-gradient(135deg, var(--rose), var(--purple));
+    color: #fff; border-color: transparent;
+  }
+  .habit-day:hover:not(.filled) { border-color: var(--rose-light); }
+  .habit-label {
+    font-size: 0.68rem; color: var(--text-light); text-align: center;
+    padding: 4px 0; font-weight: 700;
+  }
+
+  /* SUMMARY */
+  .summary-grid { display: grid; grid-template-columns: repeat(auto-fit,minmax(130px,1fr)); gap: 14px; margin-top: 16px; }
+  .summary-item {
+    background: linear-gradient(135deg, var(--rose-pale), #fff);
+    border: 1.5px solid var(--rose-light); border-radius: 16px; padding: 18px 12px; text-align: center;
+  }
+  .summary-icon { font-size: 1.8rem; margin-bottom: 8px; }
+  .summary-value { font-family: 'Amiri', serif; font-size: 1.5rem; color: var(--rose); font-weight: 700; }
+  .summary-label { font-size: 0.76rem; color: var(--text-mid); margin-top: 4px; }
+
+  /* MOTIVATION BANNER */
+  .motivation-banner {
+    background: linear-gradient(135deg, #2d1b2e 0%, #6b3560 100%);
+    border-radius: 24px; padding: 30px; text-align: center; margin-top: 24px;
+    position: relative; overflow: hidden;
+  }
+  .motivation-banner::before {
+    content: ''; position: absolute; inset: 0;
+    background: radial-gradient(circle at 50% 0%, rgba(200,116,138,0.3), transparent 60%);
+  }
+  .motivation-banner .stickers { font-size: 1.8rem; margin-bottom: 14px; letter-spacing: 8px; }
+  .motivation-banner h3 {
+    font-family: 'Amiri', serif; color: #fff; font-size: 1.5rem;
+    margin-bottom: 12px; position: relative;
+  }
+  .motivation-banner p {
+    color: rgba(255,255,255,0.78); font-size: 0.9rem; line-height: 1.8;
+    max-width: 500px; margin: 0 auto; position: relative;
+  }
+
+  /* FOOTER */
+  .footer { text-align: center; padding: 30px 20px; color: var(--text-light); font-size: 0.82rem; }
+  .footer .stickers { font-size: 1.4rem; margin-bottom: 8px; letter-spacing: 6px; }
+
+  @media (max-width: 600px) {
+    .days-grid { grid-template-columns: repeat(4,1fr); }
+    .day-cell:nth-child(n+5) { display: none; }
+    .hero h1 { font-size: 1.8rem; }
+    .month-header { flex-direction: column; }
+  }
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <div class="hero-stickers">
+    <span>📖</span><span>🌸</span><span>📿</span><span>✨</span><span>🌙</span><span>🌺</span>
+  </div>
+  <div class="hero-content">
+    <div class="hero-badge">✦ رحلة القرآن الكريم ✦</div>
+    <h1>خطة حفظ <span>القرآن الكريم</span> 🌸</h1>
+    <p class="hero-subtitle">رحلة روحانية جميلة لمدة سنتين وأربعة أشهر 💫</p>
+    <div class="hero-stats">
+      <div class="stat-pill">📖 604 صفحة</div>
+      <div class="stat-pill">📅 121 أسبوع</div>
+      <div class="stat-pill">🌿 5 صفحات/أسبوع</div>
+      <div class="stat-pill">📿 يومان مراجعة</div>
+    </div>
+  </div>
+</div>
+
+<div class="container">
+
+  <!-- PROGRESS -->
+  <div class="section-card">
+    <div class="section-title">🌸 تتبعي تقدمك</div>
+    <p style="font-size:0.85rem;color:var(--text-light);margin-top:4px;">سجّلي صفحاتك المحفوظة وتابعي رحلتك 💕</p>
+    <div class="page-counter-wrap">
+      <div class="counter-display">
+        <div class="counter-number" id="currentPage">0</div>
+        <div class="counter-label">صفحة محفوظة</div>
+      </div>
+      <div class="counter-display" style="border-color:var(--purple-light);background:linear-gradient(135deg,rgba(212,192,232,0.2),#fff)">
+        <div class="counter-number" style="color:var(--purple)" id="remainPage">604</div>
+        <div class="counter-label">صفحة متبقية</div>
+      </div>
+      <div class="counter-display" style="border-color:var(--gold-light);background:linear-gradient(135deg,rgba(232,213,163,0.2),#fff)">
+        <div class="counter-number" style="color:var(--gold)" id="percentVal">0%</div>
+        <div class="counter-label">من القرآن</div>
+      </div>
+      <div class="counter-controls">
+        <button class="btn btn-rose" onclick="addPage()">+ صفحة جديدة 📖</button>
+        <button class="btn btn-outline" onclick="removePage()">− تراجع</button>
+        <button class="btn btn-outline" onclick="setPage()">✏️ أدخلي رقمًا</button>
+      </div>
+    </div>
+    <div class="progress-wrap">
+      <div class="progress-label">
+        <span>🌱 البداية</span>
+        <span id="progressText">0 / 604 صفحة</span>
+        <span>🌟 الختمة</span>
+      </div>
+      <div class="progress-bar-outer">
+        <div class="progress-bar-inner" id="progressBar" style="width:0%"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MONTHLY PLAN -->
+  <div class="section-card">
+    <div class="section-title">📅 الخطة الشهرية التفصيلية</div>
+    <p style="font-size:0.85rem;color:var(--text-light);margin-top:4px;">اضغطي على الشهر لعرض تفاصيل كل أسبوع ✨</p>
+    <div class="tabs-wrap" id="monthTabs"></div>
+    <div class="month-display" id="monthDisplay"></div>
+  </div>
+
+  <!-- REVIEW SYSTEM -->
+  <div class="section-card">
+    <div class="section-title">📿 نظام المراجعة</div>
+    <div class="review-box">
+      <div class="review-row">
+        <div class="review-icon">☀️</div>
+        <div class="review-text">
+          <strong>يوميًا قبل الحفظ</strong>
+          <span>راجعي آخر 5 صفحات محفوظة + صفحة من الحفظ القديم</span>
+        </div>
+      </div>
+      <div class="review-row">
+        <div class="review-icon">📅</div>
+        <div class="review-text">
+          <strong>الخميس أسبوعيًا</strong>
+          <span>مراجعة حفظ الأسبوع الجديد (5 صفحات)</span>
+        </div>
+      </div>
+      <div class="review-row">
+        <div class="review-icon">🌙</div>
+        <div class="review-text">
+          <strong>الجمعة أسبوعيًا</strong>
+          <span>مراجعة الحفظ القديم المتراكم بشكل عام</span>
+        </div>
+      </div>
+      <div class="review-row">
+        <div class="review-icon">📖</div>
+        <div class="review-text">
+          <strong>نهاية كل شهر</strong>
+          <span>خصصي 2-3 أيام لمراجعة جميع صفحات الشهر</span>
+        </div>
+      </div>
+      <div class="review-row">
+        <div class="review-icon">⭐</div>
+        <div class="review-text">
+          <strong>كل 6 أشهر</strong>
+          <span>مراجعة مكثفة لجميع الأجزاء السابقة قبل الاستمرار</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TIPS -->
+  <div class="section-card">
+    <div class="section-title">💡 نصائح تثبيت الحفظ</div>
+    <div class="tips-grid">
+      <div class="tip-card"><div class="tip-icon">📕</div><div class="tip-title">مصحف واحد</div><div class="tip-text">استخدمي نفس المصحف دائمًا لتثبيت صورة الصفحة في ذاكرتك البصرية</div></div>
+      <div class="tip-card"><div class="tip-icon">🎧</div><div class="tip-title">الاستماع أولًا</div><div class="tip-text">استمعي للصفحة من قارئ تحبينه قبل البدء في حفظها</div></div>
+      <div class="tip-card"><div class="tip-icon">🔁</div><div class="tip-title">التكرار مفتاح</div><div class="tip-text">كرري الصفحة غيبًا عدة مرات قبل الانتقال للصفحة التالية</div></div>
+      <div class="tip-card"><div class="tip-icon">✅</div><div class="tip-title">الإتقان أولًا</div><div class="tip-text">لا تنتقلي لصفحة جديدة حتى تتقني السابقة تمامًا</div></div>
+      <div class="tip-card"><div class="tip-icon">🌅</div><div class="tip-title">ورد يومي ثابت</div><div class="tip-text">اجعلي لك وقتًا ثابتًا يوميًا، الصباح الباكر أفضل الأوقات</div></div>
+      <div class="tip-card"><div class="tip-icon">👥</div><div class="tip-title">سمّعي للآخرين</div><div class="tip-text">التسميع لشخص آخر أو لمعلمة يثبت الحفظ بشكل كبير جدًا</div></div>
+    </div>
+  </div>
+
+  <!-- HABIT TRACKER -->
+  <div class="section-card">
+    <div class="section-title">🌺 متابعة أيام الحفظ هذا الشهر</div>
+    <p style="font-size:0.85rem;color:var(--text-light);margin-top:4px;">اضغطي على اليوم لتسجيل إتمام الحفظ ✨</p>
+    <div class="habit-tracker" id="habitTracker"></div>
+    <div style="margin-top:12px;font-size:0.8rem;color:var(--text-mid)">
+      <span style="display:inline-block;width:12px;height:12px;background:linear-gradient(135deg,var(--rose),var(--purple));border-radius:3px;vertical-align:middle;margin-left:6px;"></span> يوم مكتمل &nbsp;&nbsp;
+      <span style="display:inline-block;width:12px;height:12px;background:var(--rose-pale);border-radius:3px;border:1px solid var(--rose-light);vertical-align:middle;margin-left:6px;"></span> لم يُسجَّل بعد
+    </div>
+  </div>
+
+  <!-- SUMMARY -->
+  <div class="section-card">
+    <div class="section-title">✨ ملخص الخطة</div>
+    <div class="summary-grid">
+      <div class="summary-item"><div class="summary-icon">📖</div><div class="summary-value">604</div><div class="summary-label">إجمالي الصفحات</div></div>
+      <div class="summary-item"><div class="summary-icon">📅</div><div class="summary-value">121</div><div class="summary-label">أسبوع</div></div>
+      <div class="summary-item"><div class="summary-icon">🌿</div><div class="summary-value">5</div><div class="summary-label">صفحات أسبوعيًا</div></div>
+      <div class="summary-item"><div class="summary-icon">📿</div><div class="summary-value">2</div><div class="summary-label">أيام مراجعة/أسبوع</div></div>
+      <div class="summary-item"><div class="summary-icon">🗓️</div><div class="summary-value">28</div><div class="summary-label">شهرًا تقريبًا</div></div>
+      <div class="summary-item"><div class="summary-icon">🏆</div><div class="summary-value">30</div><div class="summary-label">جزءًا مباركًا</div></div>
+    </div>
+  </div>
+
+  <!-- FINAL BANNER -->
+  <div class="motivation-banner">
+    <div class="stickers">📖 🌸 📿 ✨ 🌙</div>
+    <h3>﴿ وَلَقَدْ يَسَّرْنَا الْقُرْآنَ لِلذِّكْرِ ﴾</h3>
+    <p>
+      كل صفحة تحفظينها هي نور يضاف إلى قلبك 💕<br>
+      لا تستعجلي، الثبات أجمل من السرعة<br>
+      أنتِ في رحلة مع كلام الله، وهذا أعظم شيء 🌟<br><br>
+      اللهم ارزقنا حفظ كتابك وتدبّره والعمل به 🤲
+    </p>
+  </div>
+
+</div>
+
+<div class="footer">
+  <div class="stickers">📖 🌸 📿 🌙 ✨</div>
+  <p>بِسْمِ اللهِ الرَّحْمَٰنِ الرَّحِيمِ</p>
+  <p style="margin-top:6px;opacity:0.7">خطة حفظ القرآن الكريم — سنتان وأربعة أشهر من النور 🌸</p>
+</div>
+
+<script>
+const TOTAL = 604;
+let pages = parseInt(localStorage.getItem('q_pages') || '0');
+let doneMap = JSON.parse(localStorage.getItem('q_done') || '{}');
+let habitMap = JSON.parse(localStorage.getItem('q_habit') || '{}');
+
+const MOTIVATIONS = [
+  {e:'🌱', t:'بداية رحلتك مع القرآن! كل حرف تحفظينه بنيّة صادقة سيكون نورًا في قلبك'},
+  {e:'🌸', t:'ما شاء الله! الاستمرار هو أجمل هديّة تقدمينها لنفسك'},
+  {e:'🌺', t:'ثلاثة أشهر من الالتزام! هذا دليل على قلب صادق مع الله'},
+  {e:'⭐', t:'أربعة أشهر! قلبك يمتلئ بكلام الرحمن شيئًا فشيئًا 💕'},
+  {e:'🌙', t:'خمسة أشهر! الحفظ أصبح جزءًا من روحك وليس مجرد عادة'},
+  {e:'📿', t:'ستة أشهر! ونصف السنة تمر وأنت تبنين مع الله 🤍'},
+  {e:'🕌', t:'سبعة أشهر! الملائكة تفرح لكل آية تحفظينها'},
+  {e:'✨', t:'ثمانية أشهر! كل يوم تقتربين من الله أكثر وأكثر'},
+  {e:'💚', t:'تسعة أشهر! المداومة على القرآن علامة من علامات المحبة'},
+  {e:'🌹', t:'عشرة أشهر! الجنة تشتاق لمن حمل القرآن في صدره'},
+  {e:'🏅', t:'أحد عشر شهرًا! قريبة جدًا من إتمام السنة الأولى، تهانينا'},
+  {e:'🎊', t:'سنة كاملة من الحفظ! ما شاء الله، بارك الله في همتك وثباتك'},
+  {e:'💫', t:'السنة الثانية تبدأ! أنت في الطريق الصحيح، لا تتوقفي أبدًا'},
+  {e:'💕', t:'أربعة عشر شهرًا! كم آية أضافت الطمأنينة لقلبك؟'},
+  {e:'🌟', t:'خمسة عشر شهرًا! نصف الرحلة تقريبًا وما أجمل هذا الوفاء'},
+  {e:'🌸', t:'ستة عشر شهرًا! البيت الذي يُقرأ فيه القرآن مليء بالبركة'},
+  {e:'🌺', t:'سبعة عشر شهرًا! إرادتك مثال يُحتذى به 🌿'},
+  {e:'🎉', t:'ثمانية عشر شهرًا! منتصف السنة الثانية وأنت تمضين بثبات'},
+  {e:'🤍', t:'تسعة عشر شهرًا! الختمة على الأبواب، الفرحة العظيمة قريبة'},
+  {e:'🏆', t:'عشرون شهرًا! قريبة جدًا جدًا، استمري وثقي بالله 💪'},
+  {e:'✨', t:'واحد وعشرون شهرًا! آخر محطات الرحلة، قلبك الآن كنز من الآيات'},
+  {e:'🌸', t:'اثنان وعشرون شهرًا! الختمة في متناول يدك، بارك الله فيك'},
+  {e:'📖', t:'ثلاثة وعشرون شهرًا! الأيام الأخيرة قبل الختمة، عيشيها بامتنان'},
+  {e:'🏆', t:'أربعة وعشرون شهرًا! الختمة في قلبك! تهانينا حافظة القرآن'},
+  {e:'🌟', t:'رحلتك اكتملت! الله يرزقك الثبات والتلاوة والعمل بالقرآن'},
+  {e:'💕', t:'ختمة مباركة! أسأل الله أن يجعل القرآن ربيع قلبك ونور صدرك'},
+  {e:'📖', t:'ما شاء الله تبارك الله، أنت حافظة لكتاب الله 🌸'},
+  {e:'🤲', t:'بارك الله لك وجعله نورًا وشفاعةً يوم القيامة'}
+];
+
+// Update progress UI
+function updateProgress() {
+  const p = Math.min(pages, TOTAL);
+  document.getElementById('currentPage').textContent = p;
+  document.getElementById('remainPage').textContent = TOTAL - p;
+  document.getElementById('percentVal').textContent = Math.round(p/TOTAL*100) + '%';
+  document.getElementById('progressBar').style.width = (p/TOTAL*100) + '%';
+  document.getElementById('progressText').textContent = p + ' / ' + TOTAL + ' صفحة';
+  localStorage.setItem('q_pages', p);
+}
+
+function addPage() { if (pages < TOTAL) { pages++; updateProgress(); } }
+function removePage() { if (pages > 0) { pages--; updateProgress(); } }
+function setPage() {
+  const v = prompt('أدخلي عدد الصفحات المحفوظة (0 – 604):');
+  const n = parseInt(v);
+  if (!isNaN(n) && n >= 0 && n <= TOTAL) { pages = n; updateProgress(); }
+}
+
+// Month tabs
+const MONTH_GROUPS = [
+  {label:'الأشهر 1-6', months:[1,2,3,4,5,6]},
+  {label:'الأشهر 7-12', months:[7,8,9,10,11,12]},
+  {label:'الأشهر 13-18', months:[13,14,15,16,17,18]},
+  {label:'الأشهر 19-24', months:[19,20,21,22,23,24]},
+  {label:'الأشهر 25-28', months:[25,26,27,28]}
+];
+
+function buildTabs() {
+  const wrap = document.getElementById('monthTabs');
+  MONTH_GROUPS.forEach((g, gi) => {
+    const btn = document.createElement('button');
+    btn.className = 'tab-btn' + (gi === 0 ? ' active' : '');
+    btn.textContent = g.label;
+    btn.onclick = () => {
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      renderMonths(g.months);
+    };
+    wrap.appendChild(btn);
+  });
+  renderMonths([1,2,3,4,5,6]);
+}
+
+function renderMonths(months) {
+  const d = document.getElementById('monthDisplay');
+  d.innerHTML = '';
+  months.forEach(m => d.appendChild(buildMonthCard(m)));
+}
+
+function getWeekPageStart(weekIdx) {
+  return weekIdx * 5 + 1;
+}
+
+function buildMonthCard(monthNum) {
+  const weekBase = (monthNum - 1) * 4;
+  const pageStart = getWeekPageStart(weekBase);
+  const pageEnd = Math.min(getWeekPageStart(weekBase + 3) + 4, TOTAL);
+  const motIdx = Math.min(monthNum - 1, MOTIVATIONS.length - 1);
+  const mot = MOTIVATIONS[motIdx];
+
+  const card = document.createElement('div');
+  card.style.marginBottom = '24px';
+
+  const header = document.createElement('div');
+  header.className = 'month-header';
+  header.innerHTML = `
+    <div>
+      <div class="month-title">${mot.e} الشهر ${monthNum}</div>
+      <div class="month-pages">📖 الصفحات ${pageStart} – ${pageEnd}</div>
+    </div>
+    <div class="motivation-badge">💌 ${mot.t}</div>
+  `;
+  card.appendChild(header);
+
+  const weekGrid = document.createElement('div');
+  weekGrid.className = 'week-grid';
+
+  for (let w = 0; w < 4; w++) {
+    const wIdx = weekBase + w;
+    const wPageStart = getWeekPageStart(wIdx);
+    if (wPageStart > TOTAL) break;
+    const wPageEnd = Math.min(wPageStart + 4, TOTAL);
+
+    const wCard = document.createElement('div');
+    wCard.className = 'week-card';
+
+    const wHeader = document.createElement('div');
+    wHeader.className = 'week-header';
+    wHeader.innerHTML = `
+      <div class="week-title">🌸 الأسبوع ${w+1} — الشهر ${monthNum}</div>
+      <div class="week-range">ص ${wPageStart}–${wPageEnd}</div>
+    `;
+    wCard.appendChild(wHeader);
+
+    const dGrid = document.createElement('div');
+    dGrid.className = 'days-grid';
+
+    const prevEnd = wIdx === 0 ? 0 : Math.min(getWeekPageStart(wIdx - 1) + 4, TOTAL);
+
+    const dayDef = [
+      {name:'السبت',   emoji:'📖', content:`ص ${wPageStart}`,           type:'new'},
+      {name:'الأحد',   emoji:'📖', content:`ص ${Math.min(wPageStart+1,TOTAL)}`, type:'new'},
+      {name:'الإثنين', emoji:'📖', content:`ص ${Math.min(wPageStart+2,TOTAL)}`, type:'new'},
+      {name:'الثلاثاء',emoji:'📖', content:`ص ${Math.min(wPageStart+3,TOTAL)}`, type:'new'},
+      {name:'الأربعاء',emoji:'📖', content:`ص ${Math.min(wPageStart+4,TOTAL)}`, type:'new'},
+      {name:'الخميس',  emoji:'📿', content:`مراجعة\nص ${wPageStart}–${wPageEnd}`,type:'review'},
+      {name:'الجمعة',  emoji:'🌙', content: wIdx===0 ? 'مراجعة\nعامة' : `مراجعة\nص 1–${wPageEnd}`, type:'review'},
+    ];
+
+    dayDef.forEach((dd, di) => {
+      const key = `w${wIdx}_d${di}`;
+      const done = !!doneMap[key];
+      const cell = document.createElement('div');
+      cell.className = `day-cell${dd.type==='review'?' day-type-review':''}${done?' done':''}`;
+      cell.innerHTML = `<div class="day-name">${dd.name}</div><div class="day-emoji">${dd.emoji}</div><div class="day-content">${dd.content.replace('\n','<br>')}</div>`;
+      cell.onclick = () => {
+        doneMap[key] = !doneMap[key];
+        cell.classList.toggle('done');
+        localStorage.setItem('q_done', JSON.stringify(doneMap));
+      };
+      dGrid.appendChild(cell);
+    });
+
+    wCard.appendChild(dGrid);
+    weekGrid.appendChild(wCard);
+  }
+
+  card.appendChild(weekGrid);
+  return card;
+}
+
+// Habit tracker
+function buildHabit() {
+  const tracker = document.getElementById('habitTracker');
+  const now = new Date();
+  const yr = now.getFullYear(), mo = now.getMonth();
+  const days = new Date(yr, mo+1, 0).getDate();
+  const labels = ['س','أح','إ','ث','أر','خ','ج'];
+
+  labels.forEach(l => {
+    const h = document.createElement('div');
+    h.className = 'habit-label'; h.textContent = l;
+    tracker.appendChild(h);
+  });
+
+  for (let d = 1; d <= days; d++) {
+    const key = `h_${yr}_${mo}_${d}`;
+    const done = !!habitMap[key];
+    const cell = document.createElement('div');
+    cell.className = 'habit-day' + (done ? ' filled' : '');
+    cell.textContent = d;
+    cell.onclick = () => {
+      habitMap[key] = !habitMap[key];
+      cell.classList.toggle('filled');
+      localStorage.setItem('q_habit', JSON.stringify(habitMap));
+    };
+    tracker.appendChild(cell);
+  }
+}
+
+updateProgress();
+buildTabs();
+buildHabit();
+
+// ===== PWA INSTALL =====
+// Generate app icon via canvas
+function generateIcon(size) {
+  const c = document.createElement('canvas');
+  c.width = c.height = size;
+  const ctx = c.getContext('2d');
+  // Background gradient
+  const g = ctx.createLinearGradient(0, 0, size, size);
+  g.addColorStop(0, '#4a2040');
+  g.addColorStop(1, '#8b4a7a');
+  ctx.fillStyle = g;
+  const r = size * 0.18;
+  ctx.beginPath();
+  ctx.moveTo(r, 0); ctx.lineTo(size-r, 0);
+  ctx.quadraticCurveTo(size, 0, size, r);
+  ctx.lineTo(size, size-r);
+  ctx.quadraticCurveTo(size, size, size-r, size);
+  ctx.lineTo(r, size);
+  ctx.quadraticCurveTo(0, size, 0, size-r);
+  ctx.lineTo(0, r);
+  ctx.quadraticCurveTo(0, 0, r, 0);
+  ctx.closePath(); ctx.fill();
+  // Inner glow
+  const g2 = ctx.createRadialGradient(size*0.3, size*0.3, 0, size*0.5, size*0.5, size*0.6);
+  g2.addColorStop(0, 'rgba(200,116,138,0.3)');
+  g2.addColorStop(1, 'transparent');
+  ctx.fillStyle = g2; ctx.fill();
+  // Quran book emoji text
+  ctx.font = `${size * 0.45}px serif`;
+  ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+  ctx.fillText('📖', size/2, size/2 - size*0.04);
+  // Arabic text
+  ctx.font = `bold ${size * 0.11}px Tajawal, Arial`;
+  ctx.fillStyle = 'rgba(255,255,255,0.85)';
+  ctx.fillText('حفظ القرآن', size/2, size * 0.78);
+  // Pink dots decoration
+  ctx.fillStyle = 'rgba(232,160,180,0.6)';
+  [[0.18,0.88],[0.82,0.88],[0.5,0.92]].forEach(([x,y]) => {
+    ctx.beginPath(); ctx.arc(x*size, y*size, size*0.025, 0, Math.PI*2); ctx.fill();
+  });
+  return c.toDataURL('image/png');
+}
+
+// Set apple touch icon
+const iconUrl = generateIcon(192);
+document.getElementById('apple-icon').href = iconUrl;
+
+// Detect iOS
+const isIOS = /iphone|ipad|ipod/i.test(navigator.userAgent) && !window.MSStream;
+const isAndroid = /android/i.test(navigator.userAgent);
+const isStandalone = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone;
+const dismissed = localStorage.getItem('q_pwa_dismissed');
+
+let deferredPrompt = null;
+
+window.addEventListener('beforeinstallprompt', e => {
+  e.preventDefault();
+  deferredPrompt = e;
+  if (!isStandalone && !dismissed) showAndroidBanner();
+});
+
+function showAndroidBanner() {
+  const banner = document.createElement('div');
+  banner.className = 'install-banner';
+  banner.innerHTML = `
+    <div class="ib-icon">📖</div>
+    <div class="ib-text">
+      <div class="ib-title">ثبّتي التطبيق 🌸</div>
+      <div class="ib-sub">أضيفيه لشاشتك الرئيسية واستخدميه بدون متصفح</div>
+    </div>
+    <button class="ib-btn" onclick="installPWA()">تثبيت</button>
+    <button class="ib-close" onclick="dismissBanner(this.closest('.install-banner'))">✕</button>
+  `;
+  document.body.appendChild(banner);
+}
+
+function showIOSBanner() {
+  const banner = document.createElement('div');
+  banner.className = 'install-banner';
+  banner.innerHTML = `
+    <div class="ib-icon">📱</div>
+    <div class="ib-text">
+      <div class="ib-title">ثبّتي على iPhone 🌸</div>
+      <div class="ib-sub">اضغطي هنا لمعرفة طريقة التثبيت</div>
+    </div>
+    <button class="ib-btn" onclick="showIOSSteps()">كيف؟</button>
+    <button class="ib-close" onclick="dismissBanner(this.closest('.install-banner'))">✕</button>
+  `;
+  document.body.appendChild(banner);
+}
+
+function showIOSSteps() {
+  const modal = document.createElement('div');
+  modal.className = 'ios-modal';
+  modal.innerHTML = `
+    <div class="ios-modal-box">
+      <div style="font-size:2.5rem;margin-bottom:10px">📱🌸</div>
+      <h3>تثبيت التطبيق على iPhone</h3>
+      <p>اتبعي هذه الخطوات البسيطة</p>
+      <div class="ios-steps">
+        <div class="ios-step">
+          <div class="ios-step-num">1</div>
+          <div class="ios-step-text">افتحي هذه الصفحة في متصفح <strong>Safari</strong></div>
+          <div class="ios-step-icon">🧭</div>
+        </div>
+        <div class="ios-step">
+          <div class="ios-step-num">2</div>
+          <div class="ios-step-text">اضغطي على زر <strong>المشاركة</strong> في أسفل الشاشة</div>
+          <div class="ios-step-icon">⬆️</div>
+        </div>
+        <div class="ios-step">
+          <div class="ios-step-num">3</div>
+          <div class="ios-step-text">اختاري <strong>"إضافة إلى الشاشة الرئيسية"</strong></div>
+          <div class="ios-step-icon">➕</div>
+        </div>
+        <div class="ios-step">
+          <div class="ios-step-num">4</div>
+          <div class="ios-step-text">اضغطي <strong>"إضافة"</strong> وستجدينه على شاشتك 🌸</div>
+          <div class="ios-step-icon">✅</div>
+        </div>
+      </div>
+      <button class="ios-close-btn" onclick="this.closest('.ios-modal').remove()">فهمت، شكرًا 💕</button>
+    </div>
+  `;
+  modal.onclick = e => { if (e.target === modal) modal.remove(); };
+  document.body.appendChild(modal);
+}
+
+async function installPWA() {
+  if (!deferredPrompt) return;
+  deferredPrompt.prompt();
+  const { outcome } = await deferredPrompt.userChoice;
+  deferredPrompt = null;
+  const banner = document.querySelector('.install-banner');
+  if (banner) banner.remove();
+}
+
+function dismissBanner(el) {
+  localStorage.setItem('q_pwa_dismissed', '1');
+  el.remove();
+}
+
+// Show appropriate banner after 2 seconds
+setTimeout(() => {
+  if (isStandalone || dismissed) return;
+  if (isIOS) showIOSBanner();
+}, 2000);
+
+// Register Service Worker for offline support
+if ('serviceWorker' in navigator) {
+  const swCode = `
+    const CACHE = 'quran-hifz-v1';
+    const URLS = [location.href];
+    self.addEventListener('install', e => {
+      e.waitUntil(caches.open(CACHE).then(c => c.addAll(URLS)));
+      self.skipWaiting();
+    });
+    self.addEventListener('fetch', e => {
+      e.respondWith(caches.match(e.request).then(r => r || fetch(e.request).catch(() => r)));
+    });
+  `;
+  const blob = new Blob([swCode], { type: 'application/javascript' });
+  const swUrl = URL.createObjectURL(blob);
+  navigator.serviceWorker.register(swUrl).catch(() => {});
+}
+</script>
+</body>
+</html>
